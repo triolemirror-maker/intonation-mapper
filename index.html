@@ -2676,11 +2676,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const halfW = plotW / 2 - mm(1);
     const xOf = (v) => xCenter + (v / range) * halfW;
 
-    // waagerechte Rasterlinien je Ton (hell) + Rahmen
-    octx.strokeStyle = '#dddddd'; octx.lineWidth = 1;
-    for (let i = 0; i <= numNotes; i++) {
-      const yy = Math.round(plotTop + i * rowH) + 0.5;
-      octx.beginPath(); octx.moveTo(plotL, yy); octx.lineTo(plotR, yy); octx.stroke();
+    // Zeilen abwechselnd hell/dunkel wie im Chart der App (statt waagerechter Linien)
+    octx.fillStyle = '#e9e9e9';
+    for (let k = 1; k < numNotes; k += 2) {
+      octx.fillRect(0, plotTop + k * rowH, plotR, rowH);
     }
     // senkrechte Cent-Linien alle 10 Cent
     [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50].forEach(v => {
